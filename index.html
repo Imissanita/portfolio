@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Anita Dhanuk — Portfolio</title>
+<meta name="description" content="Anita Dhanuk, Junior Database Administrator in Kathmandu. Projects in data analysis, supply chains and data quality using SQL and Python."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -14,7 +15,7 @@
   --surface2: #1c1c1c;
   --border: rgba(255,255,255,0.07);
   --text: #f0ede8;
-  --muted: #888580;
+  --muted: #a09c96;
   --accent: #c9a96e;
   --accent2: #8b6f47;
   --white: #ffffff;
@@ -522,7 +523,7 @@ footer{
 
   /* ── PROJECTS ── */
   #project-section { background: var(--surface); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; max-width: 1100px; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; max-width: 1100px; }
   .project-card {
     background: var(--surface2);
     border: 1px solid var(--border);
@@ -554,7 +555,7 @@ footer{
   .project-tag {
     font-size: 0.72rem; padding: 0.2rem 0.6rem;
     background: rgba(201,169,110,0.08);
-    color: var(--accent2);
+    color: var(--accent);
     border: 1px solid rgba(201,169,110,0.15);
     border-radius: 2px;
     letter-spacing: 0.04em;
@@ -639,16 +640,30 @@ footer{
   .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
   .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
 
+  /* links inside text */
+  .tl-title a, .tl-desc a { color: var(--accent); text-decoration: none; }
+  .tl-title a:hover, .tl-desc a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .project-result { font-size: 0.85rem; color: var(--text); margin-bottom: 1.25rem; padding-left: 0.85rem; border-left: 2px solid var(--accent); line-height: 1.6; }
+  .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--text); font: inherit; font-size: 0.85rem; padding: 0.4rem 0.9rem; cursor: pointer; }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 0.9rem 1.5rem; border-top: 1px solid var(--border); }
     section { padding: 4rem 1.5rem; }
     #home-section { padding: 7rem 1.5rem 4rem; }
     .about-grid, .resume-cols, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .about-accent-box { display: none; }
     .hero-number { display: none; }
     footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
@@ -657,7 +672,8 @@ footer{
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="#home-section">Anita Dhanuk</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#home-section">Home</a></li>
     <li><a href="#about-section">About</a></li>
     <li><a href="#resume-section">Resume</a></li>
@@ -680,13 +696,13 @@ footer{
       <span class="tag">Python</span>
       <span class="tag">SQL</span>
       <span class="tag">PHP</span>
-      <span class="tag">JAVA</span>
+      <span class="tag">Java</span>
       <span class="tag">Machine Learning</span>
       <span class="tag">Power BI</span>
       <span class="tag">Django</span>
     </div>
     <div class="hero-cta">
-      <a href="./images/anitafinalcv2.pdf" class="btn btn-primary" target="_blank">View Resume</a>
+      <a href="./images/Anita_Dhanuk_CV.pdf" class="btn btn-primary" target="_blank">View Resume</a>
 
       <a href="#contact-section" class="btn btn-outline">Get In Touch</a>
     </div>
@@ -708,7 +724,8 @@ footer{
       </div>
     </div>
     <div class="about-text">
-      <p>I completed my Bachelor in Information Management with CGPA 3.59 , with experience in Database Administrator,Project Management ,JAVA, Python,Machine Learning ,PHP and more, skilled in creating user-friendly digital solutions and managing software projects.</p>
+      <p>I completed my Bachelor of Information Management with a CGPA of 3.59. I work as a Junior Database Administrator and have trained in project management. I use SQL and Python most, and I have also worked with Java, PHP, Django and machine learning.</p>
+      <p>I am interested in graduate study in technology management, especially how reliable data, quality tools and lean methods can improve decisions, processes and projects.</p>
      
       <div class="about-details">
         <div class="detail-row">
@@ -743,11 +760,11 @@ footer{
         </div>
         <div class="skill-row">
           <div class="skill-label"><span>Microsoft Excel</span><span>90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
         </div>
         <div class="skill-row">
-          <div class="skill-label"><span>JAVA </span><span>72%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          <div class="skill-label"><span>Java</span><span>72%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
         </div>
 
         <div class="skill-row">
@@ -756,7 +773,7 @@ footer{
         </div>
         <div class="skill-row">
           <div class="skill-label"><span>Machine Learning</span><span>65%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
         </div>
         <div class="skill-row">
           <div class="skill-label"><span>Power BI &amp; Data Visualization</span><span>80%</span></div>
@@ -795,8 +812,8 @@ footer{
             <div class="tl-desc">
               <ul>
                 <li>Monitored database performance, ensured system availability, and maintained data integrity, accuracy, and compliance with organizational standards.</li>
-                <li>Wrote optimised SQL queries for ETL processes and business reporting</li>
-                <li>Supported in data migration, integration, and report generation to faciliate scheduled backups with support for recovery processes.</li>
+                <li>Wrote optimized SQL queries for ETL processes and business reporting</li>
+                <li>Supported in data migration, integration, and report generation to facilitate scheduled backups with support for recovery processes.</li>
                 <li>Identified and resolved data discrepancies across departments</li>
               </ul>
             </div>
@@ -833,7 +850,7 @@ footer{
             <div class="tl-date">2019 — December 2024</div>
             <div class="tl-title">Bachelor of Information Management (BIM)</div>
             <div class="tl-org">Tribhuvan University, Kathmandu</div>
-            <div class="tl-desc">Relevant coursework: Information Systems, Database Management, Software Architecture, Data-Driven Decision Making,JAVA,Business Statistics, Artificial Intelligence.</div>
+            <div class="tl-desc">Relevant coursework: Information Systems, Database Management, Software Architecture, Data-Driven Decision Making, Java, Business Statistics, Artificial Intelligence.</div>
           </div>
         </div>
 
@@ -847,23 +864,21 @@ footer{
             <div class="tl-desc">45 hours of intensive professional training in Python and Django. Built scalable web applications and strengthened backend programming capabilities.</div>
           </div>
         </div>
-</div>
+
         <div class="timeline-item">
           <div class="tl-line"><div class="tl-dot"></div></div>
           <div class="tl-content">
             <div class="tl-date">2023</div>
-            <div class="tl-title"><a href="./images/Angular-workshop.pdf">Workshop on Angular Developement </a></div>
-            <div class="tl-org">Angular is a powerful, TypeScript-based front-end web framework developed by Google, widely used for building dynamic single-page applications (SPAs)</div>
-            <div class="tl-org">Kathmandu, Nepal</div>
-            <div class="tl-desc">Orchid International College</div>
+            <div class="tl-title"><a href="./images/Angular-workshop.pdf">Workshop on Angular Development</a></div>
+            <div class="tl-org">Orchid International College, Kathmandu</div>
           </div>
         </div>
 
-      
+      </div>
     </div>
   </div>
   <br/><br/>
-  <a href="./images/anitafinalcv2.pdf" class="btn btn-outline" download>Download Full CV</a>
+  <a href="./images/Anita_Dhanuk_CV.pdf" class="btn btn-outline" download>Download Full CV</a>
 </section>
 <div class="divider"></div>
 
@@ -875,6 +890,48 @@ footer{
 
     <div class="project-card">
       <div class="project-num">01</div>
+      <div class="project-title">Nepal Import Supply Chain Resilience</div>
+      <div class="project-desc">How much does Nepal depend on a few supplier countries, and what could happen if one stopped? Uses 12 years of customs data.</div>
+      <div class="project-result">India supplied 57.7% of imports in 2082/83. If it stopped for a year, current suppliers could cover only about 7% of the loss, assuming they can sell 25% more.</div>
+      <div class="project-tags">
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">scikit-learn</span>
+        <span class="project-tag">Streamlit</span>
+      </div>
+      <a href="https://github.com/Imissanita/nepal-import-resilience" class="project-link" target="_blank" rel="noopener">View code on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Predictive Maintenance and Scheduling</div>
+      <div class="project-desc">Predicts which machines may fail, then assigns technicians to shifts. Uses the synthetic AI4I 2020 dataset and example costs.</div>
+      <div class="project-result">Random forest found 56 of 68 failures in the test data, with 6 false alarms.</div>
+      <div class="project-tags">
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">scikit-learn</span>
+        <span class="project-tag">PuLP</span>
+      </div>
+      <a href="https://github.com/Imissanita/predictive-maintenance" class="project-link" target="_blank" rel="noopener">View code on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">Data Quality with Six Sigma</div>
+      <div class="project-desc">Treats bad data as a defect and follows the DMAIC steps, with Pareto charts, p-charts and an FMEA table.</div>
+      <div class="project-result">17 SQL rules on 99,441 orders showed that two weeks held 53% of the most common problem.</div>
+      <div class="project-tags">
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Plotly</span>
+        <span class="project-tag">Six Sigma</span>
+      </div>
+      <a href="https://github.com/Imissanita/data-quality-six-sigma" class="project-link" target="_blank" rel="noopener">View code on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
       <div class="project-title">Course Review Management System</div>
       <div class="project-desc">Designed and built a system for students to rate and review courses, with a teacher portal for professors to track feedback and improve course quality.</div>
       <div class="project-tags">
@@ -887,7 +944,7 @@ footer{
     </div>
 
     <div class="project-card">
-      <div class="project-num">02</div>
+      <div class="project-num">05</div>
       <div class="project-title">Data Mining and Warehousing</div>
       <div class="project-desc">A comprehensive report exploring Data Mining and Data Warehousing, covering key techniques such as decision trees, data visualization, classification, clustering, and ETL processes — demonstrating how raw data is transformed into meaningful insights for informed decision making.</div>
       <div class="project-tags">
@@ -931,14 +988,14 @@ footer{
         <div class="contact-icon">📧</div>
         <div>
           <div class="contact-label">Email</div>
-          <div class="contact-val"><a href="mailto:anita@gmail.com">anitadhanuk24@gmail.com</a></div>
+          <div class="contact-val"><a href="mailto:anitadhanuk24@gmail.com">anitadhanuk24@gmail.com</a></div>
         </div>
       </div>
       <div class="contact-item">
         <div class="contact-icon">📞</div>
         <div>
           <div class="contact-label">Phone</div>
-          <div class="contact-val"><a href="tel:+977980000000">+977 9704558306</a></div>
+          <div class="contact-val"><a href="tel:+9779704558306">+977 9704558306</a></div>
         </div>
       </div>
       <!-- <div class="contact-item">
@@ -958,20 +1015,20 @@ footer{
 
   <div class="contact-form" id="contactForm">
     <div class="form-group">
-      <label class="form-label">Your Name</label>
-      <input type="text" class="form-input" placeholder="Anu Dhanuk" id="fname"/>
+      <label class="form-label" for="fname">Your Name</label>
+      <input type="text" class="form-input" placeholder="Your name" id="fname"/>
     </div>
     <div class="form-group">
-      <label class="form-label">Email Address</label>
-      <input type="email" class="form-input" placeholder="anu@gmail.com" id="femail"/>
+      <label class="form-label" for="femail">Email Address</label>
+      <input type="email" class="form-input" placeholder="you@example.com" id="femail"/>
     </div>
     <div class="form-group">
-      <label class="form-label">Message</label>
-      <textarea class="form-textarea" placeholder="Tell me about your project..." id="fmessage"></textarea>
+      <label class="form-label" for="fmessage">Message</label>
+      <textarea class="form-textarea" placeholder="Your message" id="fmessage"></textarea>
     </div>
     <button class="btn btn-primary" onclick="sendMessage()" style="align-self:flex-start">Send Message</button>
     <p id="form-status" style="font-size:0.85rem;color:var(--accent);display:none;margin-top:0.5rem;">✓ Message sent! I'll be in touch soon.</p>
-    <p id="form-error" style="font-size:0.85rem;color:red;display:none;margin-top:0.5rem;">✗ Something went wrong. Please try again.</p>
+    <p id="form-error" style="font-size:0.85rem;color:#ff8a80;display:none;margin-top:0.5rem;">✗ Something went wrong. Please try again.</p>
   </div>
 </div>
 </div>
@@ -984,11 +1041,13 @@ footer{
     const message = document.getElementById('fmessage').value.trim();
     const statusEl = document.getElementById('form-status');
     const errorEl = document.getElementById('form-error');
-    const btn = document.querySelector('.btn.btn-primary');
+    const btn = document.querySelector('#contactForm .btn');
 
     // Hide previous messages
     statusEl.style.display = 'none';
     errorEl.style.display = 'none';
+
+    errorEl.textContent = '✗ Something went wrong. Please try again.';
 
     // Basic validation
     if (!name || !email || !message) {
@@ -1027,14 +1086,13 @@ footer{
   }
 </script>
 
-</section> 
-
 <!-- FOOTER -->
 <footer>
-  <p>© 2025 Anita Dhanuk. All rights reserved.</p>
+  <p>© 2026 Anita Dhanuk. All rights reserved.</p>
   <div class="footer-social">
    <a href="https://www.instagram.com/0_ironheart_0/" target="_blank">INSTAGRAM</a>
      <!-- <a href="https://linkedin.com" target="_blank">LinkedIn</a> -->
+    <a href="https://github.com/Imissanita" target="_blank" rel="noopener">GITHUB</a>
     <a href="mailto:anitadhanuk24@gmail.com">EMAIL</a>
   </div>
 </footer>
@@ -1072,39 +1130,15 @@ footer{
     revealObserver.observe(el);
   });
 
-  /* ── Contact form (frontend only — connect to backend) ── */
-  function sendMessage() {
-    const name = document.getElementById('fname').value;
-    const email = document.getElementById('femail').value;
-    const msg = document.getElementById('fmessage').value;
-    if (!name || !email || !msg) {
-      alert('Please fill in all fields.');
-      return;
-    }
-    /* 
-      BACKEND INTEGRATION:
-      Replace the simulation below with a real fetch() call to your backend:
-
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message: msg })
-      })
-      .then(r => r.json())
-      .then(data => { ... show success ... });
-
-      OR use Formspree (free):
-      fetch('https://formspree.io/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message: msg })
-      });
-    */
-    document.getElementById('form-status').style.display = 'block';
-    document.getElementById('fname').value = '';
-    document.getElementById('femail').value = '';
-    document.getElementById('fmessage').value = '';
+  /* ── Phone menu ── */
+  const menuButton = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('nav-links');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', open);
   }
+  menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   /* ── Skill bars animate on scroll ── */
   const skillObserver = new IntersectionObserver((entries) => {
