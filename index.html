@@ -568,6 +568,7 @@ footer{
     transition: gap 0.2s;
   }
   .project-link:hover { gap: 0.65rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
   /* ── CONTACT ── */
   #contact-section { background: var(--bg); }
@@ -899,7 +900,10 @@ footer{
         <span class="project-tag">scikit-learn</span>
         <span class="project-tag">Streamlit</span>
       </div>
-      <a href="https://github.com/Imissanita/nepal-import-resilience" class="project-link" target="_blank" rel="noopener">View code on GitHub →</a>
+      <div class="project-links">
+        <a href="https://nepal-import-resilience-site.vercel.app" class="project-link" target="_blank" rel="noopener">Open live page →</a>
+        <a href="https://github.com/Imissanita/nepal-import-resilience" class="project-link" target="_blank" rel="noopener">Code on GitHub →</a>
+      </div>
     </div>
 
     <div class="project-card">
@@ -913,7 +917,10 @@ footer{
         <span class="project-tag">scikit-learn</span>
         <span class="project-tag">PuLP</span>
       </div>
-      <a href="https://github.com/Imissanita/predictive-maintenance" class="project-link" target="_blank" rel="noopener">View code on GitHub →</a>
+      <div class="project-links">
+        <a href="https://predictive-maintenance-site.vercel.app" class="project-link" target="_blank" rel="noopener">Open live page →</a>
+        <a href="https://github.com/Imissanita/predictive-maintenance" class="project-link" target="_blank" rel="noopener">Code on GitHub →</a>
+      </div>
     </div>
 
     <div class="project-card">
@@ -927,11 +934,30 @@ footer{
         <span class="project-tag">Plotly</span>
         <span class="project-tag">Six Sigma</span>
       </div>
-      <a href="https://github.com/Imissanita/data-quality-six-sigma" class="project-link" target="_blank" rel="noopener">View code on GitHub →</a>
+      <div class="project-links">
+        <a href="https://data-quality-six-sigma-site.vercel.app" class="project-link" target="_blank" rel="noopener">Open live page →</a>
+        <a href="https://github.com/Imissanita/data-quality-six-sigma" class="project-link" target="_blank" rel="noopener">Code on GitHub →</a>
+      </div>
     </div>
 
     <div class="project-card">
       <div class="project-num">04</div>
+      <div class="project-title">MySQL Index Study</div>
+      <div class="project-desc">Does adding an index always make a query faster? Five small experiments on 360,775 Nepal customs records.</div>
+      <div class="project-result">The index was about 70 times faster for a country with few records, but slower than reading the whole table for India.</div>
+      <div class="project-tags">
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Query performance</span>
+      </div>
+      <div class="project-links">
+        <a href="https://mysql-index-study-site.vercel.app" class="project-link" target="_blank" rel="noopener">Open live page →</a>
+        <a href="https://github.com/Imissanita/mysql-index-study" class="project-link" target="_blank" rel="noopener">Code on GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05</div>
       <div class="project-title">Course Review Management System</div>
       <div class="project-desc">Designed and built a system for students to rate and review courses, with a teacher portal for professors to track feedback and improve course quality.</div>
       <div class="project-tags">
@@ -944,7 +970,7 @@ footer{
     </div>
 
     <div class="project-card">
-      <div class="project-num">05</div>
+      <div class="project-num">06</div>
       <div class="project-title">Data Mining and Warehousing</div>
       <div class="project-desc">A comprehensive report exploring Data Mining and Data Warehousing, covering key techniques such as decision trees, data visualization, classification, clustering, and ETL processes — demonstrating how raw data is transformed into meaningful insights for informed decision making.</div>
       <div class="project-tags">
