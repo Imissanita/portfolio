@@ -467,6 +467,11 @@ footer{
   }
   .about-accent-box .lbl { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .about-text p { color: var(--muted); margin-bottom: 1.25rem; font-size: 0.95rem; }
+  .data-title { font-size: 1.15rem; font-weight: 500; margin: 1.75rem 0 0.75rem; }
+  .data-list { list-style: none; padding: 0; margin: 0; }
+  .data-list li { color: var(--muted); font-size: 0.95rem; line-height: 1.6; padding: 0.6rem 0; border-top: 1px solid var(--border); }
+  .data-list strong { color: var(--text); font-weight: 500; }
+  .data-list a { color: var(--accent); text-underline-offset: 3px; }
   .about-details {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 0.75rem 2rem; margin: 2rem 0;
@@ -691,16 +696,17 @@ footer{
   <div class="hero-content">
     <p class="hero-greeting">Hello, welcome</p>
     <h1 class="hero-name">I'm <em>Anita</em><br/>Dhanuk</h1>
-    <p class="hero-role">Senior Database Administrator &amp; AI Enthusiast — Kathmandu, Nepal</p>
+    <p class="hero-role">Senior Database Administrator in Kathmandu. I work with data: storing it, checking it and learning from it.</p>
     
     <div class="hero-tags">
-      <span class="tag">Python</span>
       <span class="tag">SQL</span>
-      <span class="tag">PHP</span>
-      <span class="tag">Java</span>
-      <span class="tag">Machine Learning</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Python</span>
+      <span class="tag">Data Quality</span>
+      <span class="tag">Data Analysis</span>
       <span class="tag">Power BI</span>
-      <span class="tag">Django</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">PHP</span>
     </div>
     <div class="hero-cta">
       <a href="./images/Anita_Dhanuk_CV.pdf" class="btn btn-primary" target="_blank">View Resume</a>
@@ -725,8 +731,16 @@ footer{
       </div>
     </div>
     <div class="about-text">
-      <p>I completed my Bachelor of Information Management with a CGPA of 3.59. I work as a Senior Database Administrator and have trained in project management. I use SQL and Python most, and I have also worked with Java, PHP, Django and machine learning.</p>
-      <p>I am interested in graduate study in technology management, especially how reliable data, quality tools and lean methods can improve decisions, processes and projects.</p>
+      <p>I work as a Senior Database Administrator at Suga Incorporation. Most of my day is SQL: writing queries for reports, finding data errors and making sure people can trust the numbers.</p>
+      <p>I studied Information Management at Tribhuvan University and finished with a CGPA of 3.59. I am also a Six Sigma White Belt. Next, I want to study technology management and learn how good data can make work simpler.</p>
+
+      <h3 class="data-title">What I do with data</h3>
+      <ul class="data-list">
+        <li><strong>Store it:</strong> design MySQL tables and <a href="https://mysql-index-study-site.vercel.app">test which indexes make queries faster</a></li>
+        <li><strong>Check it:</strong> write SQL rules that <a href="https://data-quality-six-sigma-site.vercel.app">found errors in 99,441 orders</a></li>
+        <li><strong>Study it:</strong> use <a href="https://nepal-import-resilience-site.vercel.app">12 years of Nepal customs data</a> to see which countries we depend on</li>
+        <li><strong>Predict with it:</strong> train a model that <a href="https://predictive-maintenance-site.vercel.app">warns when a machine may fail</a></li>
+      </ul>
      
       <div class="about-details">
         <div class="detail-row">
@@ -1019,10 +1033,11 @@ footer{
     <div class="project-card">
       <div class="project-num">06</div>
       <div class="project-title">Data Mining and Warehousing</div>
-      <div class="project-desc">A comprehensive report exploring Data Mining and Data Warehousing, covering key techniques such as decision trees, data visualization, classification, clustering, and ETL processes — demonstrating how raw data is transformed into meaningful insights for informed decision making.</div>
+      <div class="project-desc">College lab work in Python: cleaning and exploring data, decision trees, clustering, finding items that are bought together, and telling if a movie review is positive or negative.</div>
       <div class="project-tags">
-        <span class="project-tag">Power BI</span>
-        <span class="project-tag">Data Analysis</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Pandas</span>
+        <span class="project-tag">scikit-learn</span>
       </div>
       <a href="./images/data-mining-report.pdf" class="project-link">View report →</a>
     </div>
